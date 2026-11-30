@@ -24,7 +24,7 @@ jobs:
         run: npm install -g eas-cli
 
       - name: Link EAS project
-        run: eas init --id 73ddd955-7d62-43da-91dd-4f23d70e0cb0 --non-interactive
+        run: eas init --id 73ddd955-7d62-43da-91dd-4f23d70e0cb0 --force --non-interactive
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
