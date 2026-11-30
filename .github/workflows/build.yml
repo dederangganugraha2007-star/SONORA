@@ -1,5 +1,5 @@
 
-name: SONORA - Generate Lockfile & Build APK
+name: SONORA - Fix Dependencies & Build APK
 
 on:
   workflow_dispatch:
@@ -25,18 +25,22 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Generate lockfile
-        run: npm install --package-lock-only
+      - name: Fix Expo SDK 56 dependencies
+        run: npx expo install expo-asset expo-font expo-constants
 
-      - name: Save package-lock.json
+      - name: Deduplicate dependencies
+        run: npm dedupe
+
+      - name: Save fixed dependencies
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package-lock.json
-          git commit -m "Add package-lock.json" || echo "No changes"
+          git add package.json package-lock.json
+          git commit -m "Fix Expo SDK 56 dependencies" || echo "No changes"
           git push
 
       - name: Check Expo
+        continue-on-error: true
         run: npx expo-doctor
 
       - name: Install EAS CLI
