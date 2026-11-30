@@ -1,8 +1,11 @@
 
-name: Build SONORA APK
+name: SONORA - Generate Lockfile & Build APK
 
 on:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -11,8 +14,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -20,19 +25,22 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Align Expo dependencies
-        run: npx expo install --fix
+      - name: Generate lockfile
+        run: npm install --package-lock-only
 
-      - name: Check Expo dependencies
+      - name: Save package-lock.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "Add package-lock.json" || echo "No changes"
+          git push
+
+      - name: Check Expo
         run: npx expo-doctor
 
       - name: Install EAS CLI
         run: npm install -g eas-cli
-
-      - name: Link EAS project
-        run: eas init --id 73ddd955-7d62-43da-91dd-4f23d70e0cb0 --force --non-interactive
-        env:
-          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
       - name: Build SONORA APK
         run: eas build --platform android --profile preview --non-interactive
