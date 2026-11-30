@@ -1,7 +1,8 @@
+
 {
   "expo": {
-    "name": "amused-yellow-ice-cream",
-    "slug": "snack-e6b7c978-c720-45ae-be31-c05a4201b593",
+    "name": "SONORA",
+    "slug": "sonora",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -15,10 +16,16 @@
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      },
+      "package": "com.rangganugraha.sonora"
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "e1cf03b2-79b5-4c6a-a974-be38938d086b"
+      }
     }
   }
 }
