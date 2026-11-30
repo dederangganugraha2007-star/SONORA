@@ -23,13 +23,10 @@ jobs:
       - name: Install EAS CLI
         run: npm install -g eas-cli
 
-      - name: Create or link EAS project
-        run: eas init --force --account anggaxd --non-interactive
+      - name: Link EAS project
+        run: eas init --id 73ddd955-7d62-43da-91dd-4f23d70e0cb0 --non-interactive
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
-
-      - name: Configure app version
-        run: eas config --platform android
 
       - name: Build SONORA APK
         run: eas build --platform android --profile preview --non-interactive
